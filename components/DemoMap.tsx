@@ -27,7 +27,10 @@ export const DemoMap = memo(function DemoMap({
   onCountryHover,
   hoveredCountry
 }: DemoMapProps) {
-  const [position, setPosition] = useState({ coordinates: [0, 0], zoom: 1 });
+  const [position, setPosition] = useState<{ coordinates: [number, number]; zoom: number }>({
+    coordinates: [0, 0],
+    zoom: 1,
+  });
 
   // Create a map of ISO3 codes to country data
   const countryDataMap = new Map<string, CountryRow>();
